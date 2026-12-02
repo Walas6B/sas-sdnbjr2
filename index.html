@@ -1,1 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Latihan SAS Kelas 6 - SDN Bojong Rawalumbu II</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f0f6ff; color: #1e293b; overflow-x: hidden; }
+  .no-select { -webkit-user-select: none; user-select: none; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
 
+<noscript>
+  <div style="background:#fef2f2;color:#991b1b;padding:16px;text-align:center;font-weight:bold;border-bottom:2px solid #dc2626;">
+    Perhatian: Buka halaman ini menggunakan Google Chrome atau Safari agar soal ujian dapat dikerjakan.
+  </div>
+</noscript>
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-blue-700 to-sky-600 text-white shadow sticky top-0 z-30">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-amber-400 text-blue-950 font-black flex items-center justify-center text-lg shadow shrink-0">6C</div>
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight">CBT LATIHAN SAS SD</h1>
+          <span class="bg-blue-950/50 text-amber-300 text-[11px] font-bold px-2 py-0.5 rounded-full">Kelas VI &bull; Fase C</span>
+        </div>
+        <p id="hdr-school" class="text-xs text-blue-100 mt-0.5">SDN BOJONG RAWALUMBU II &bull; Semester Ganjil (SAS) 2026/2027</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 bg-blue-950/30 p-1 rounded-2xl">
+      <button type="button" id="btn-mode-siswa" onclick="bukaModeSiswa()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-blue-700 shadow">Mode Siswa</button>
+      <button type="button" id="btn-mode-guru" onclick="bukaModalPin()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-blue-100 hover:bg-white/10">Mode Guru</button>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5">
+
+  <!-- ==================== 1. BERANDA SISWA ==================== -->
+  <section id="hal-login" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg border border-blue-100 overflow-hidden">
+    <div class="bg-gradient-to-br from-sky-500 to-blue-700 p-6 text-white text-center">
+      <span id="badge-sekolah" class="inline-block bg-white/20 text-white text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">SDN BOJONG RAWALUMBU II</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold">Sumatif Akhir Semester (SAS)</h2>
+      <p id="sub-judul" class="text-blue-100 text-xs sm:text-sm mt-1">Kelas VI (Fase C) &bull; Kurikulum Merdeka &bull; 2026/2027</p>
+    </div>
+
+    <div class="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50 border-b border-slate-200 text-center py-2.5">
+      <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Jumlah Soal</span><strong class="text-sm sm:text-base text-blue-700">25 Soal</strong></div>
+      <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Durasi</span><strong id="info-durasi" class="text-sm sm:text-base text-amber-600">60 Menit</strong></div>
+      <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Target KKTP</span><strong id="info-kktp" class="text-sm sm:text-base text-emerald-600">75</strong></div>
+    </div>
+
+    <form onsubmit="mulaiUjian(event)" class="p-5 sm:p-7 space-y-4">
+      <!-- PILIHAN 3 MATA PELAJARAN STATIS (PASTI MUNCUL) -->
+      <div>
+        <label class="block text-sm font-bold text-slate-700 mb-2">1. Pilih Mata Pelajaran <span class="text-rose-500">*</span></label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="card-mtk" onclick="pilihMapel('mtk')" class="text-left p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50 shadow-sm transition">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-sm text-slate-800">Matematika</strong>
+              <span id="badge-mtk" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-600 text-white">25 Soal</span>
+            </div>
+            <p class="text-[11px] text-slate-600">Pecahan, Desimal &amp; Rasio</p>
+          </button>
+
+          <button type="button" id="card-bindo" onclick="pilihMapel('bindo')" class="text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 transition">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-sm text-slate-800">Bahasa Indonesia</strong>
+              <span id="badge-bindo" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">25 Soal</span>
+            </div>
+            <p class="text-[11px] text-slate-600">Eksplanasi, Gambar &amp; Cerita Rakyat</p>
+          </button>
+
+          <button type="button" id="card-ipas" onclick="pilihMapel('ipas')" class="text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 transition">
+            <div class="flex items-center justify-between mb-1">
+              <strong class="text-sm text-slate-800">IPAS</strong>
+              <span id="badge-ipas" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">25 Soal</span>
+            </div>
+            <p class="text-[11px] text-slate-600">Pencernaan, Pernapasan &amp; Pahlawan</p>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-slate-700 mb-1">2. Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+        <input type="text" id="inp-nama" required placeholder="Ketik nama lengkap kamu..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 outline-none text-base font-medium">
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">3. Nomor Absen <span class="text-rose-500">*</span></label>
+          <input type="number" id="inp-absen" required min="1" max="60" placeholder="Contoh: 12" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 outline-none text-base font-medium">
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-700 mb-1">4. Kelas <span class="text-rose-500">*</span></label>
+          <select id="inp-kelas" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 outline-none text-base font-bold bg-white">
+            <option value="6A">Kelas 6A</option>
+            <option value="6B">Kelas 6B</option>
+            <option value="6C">Kelas 6C</option>
+            <option value="6D">Kelas 6D</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
+        <strong>Perhatian Anti-Contek HP:</strong> Ujian berjalan dalam layar penuh. Membuka jendela melayang (<em>Floating Window</em>), layar belah (<em>Split-Screen</em>), atau berpindah aplikasi otomatis tercatat sebagai pelanggaran (maksimal 3x).
+      </div>
+
+      <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base sm:text-lg rounded-2xl shadow-md transition">
+        Mulai Mengerjakan Soal &rarr;
+      </button>
+    </form>
+  </section>
+
+  <!-- ==================== 2. HALAMAN UJIAN CBT ==================== -->
+  <section id="hal-ujian" class="hidden space-y-4">
+    <div class="bg-white rounded-3xl p-4 shadow-sm border border-blue-100 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 id="ex-nama" class="font-extrabold text-slate-800 text-base sm:text-lg">Siswa</h3>
+          <span id="ex-mapel" class="bg-blue-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-lg">Matematika</span>
+        </div>
+        <p id="ex-meta" class="text-xs text-slate-500 font-medium">Kelas 6A &bull; Absen 1</p>
+      </div>
+      <div class="bg-amber-50 border-2 border-amber-300 px-4 py-1.5 rounded-2xl text-center">
+        <span class="text-[10px] font-bold uppercase text-amber-700 block">Sisa Waktu</span>
+        <span id="ex-timer" class="text-lg sm:text-xl font-black font-mono text-amber-950">60:00</span>
+      </div>
+    </div>
+
+    <div class="bg-rose-50 border border-rose-200 rounded-2xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-800">
+      <span>Pengawasan Anti-Contek &amp; Anti-Floating Window Aktif</span>
+      <div class="flex items-center gap-3">
+        <span id="ac-status">Pelanggaran: 0 / 3</span>
+        <button type="button" onclick="mintaFullscreen()" class="underline text-rose-950">Layar Penuh</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Kartu Soal -->
+      <div class="lg:col-span-8 bg-white rounded-3xl shadow-md border border-blue-100 p-5 sm:p-7 no-select">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+          <span class="bg-blue-600 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-sm">
+            Soal No. <span id="q-no">1</span> / 25
+          </span>
+          <span id="q-tp" class="text-xs font-semibold text-blue-800 bg-blue-50 px-3 py-1 rounded-xl">TP</span>
+        </div>
+
+        <div id="q-stim" class="hidden mb-4"></div>
+        <p id="q-teks" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed mb-5"></p>
+        <div id="q-opsi" class="space-y-2.5"></div>
+
+        <div class="mt-7 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" id="btn-prev" onclick="geserSoal(-1)" class="px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40">&larr; Sebelumnya</button>
+          <button type="button" id="btn-ragu" onclick="tandaiRagu()" class="px-4 py-2.5 rounded-2xl font-bold text-sm bg-amber-100 text-amber-900 border-2 border-amber-300">Ragu-Ragu</button>
+          <button type="button" id="btn-next" onclick="geserSoal(1)" class="px-5 py-2.5 rounded-2xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow">Selanjutnya &rarr;</button>
+          <button type="button" id="btn-selesai-akhir" onclick="bukaModalSelesai()" class="hidden px-5 py-2.5 rounded-2xl font-extrabold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow">Kumpulkan Ujian</button>
+        </div>
+      </div>
+
+      <!-- Navigasi Nomor -->
+      <div class="lg:col-span-4 bg-white rounded-3xl shadow-md border border-blue-100 p-5 sticky top-20">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-extrabold text-slate-800 text-sm">Navigasi Nomor Soal</h4>
+          <span id="nav-progres" class="text-xs font-extrabold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg">0 / 25</span>
+        </div>
+        <div id="nav-grid" class="grid grid-cols-5 gap-2 mb-4"></div>
+        <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-2xl space-y-1.5 mb-4 font-medium">
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Hijau: Sudah Dijawab</div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Kuning: Ragu-Ragu</div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-white border-2 border-slate-300 inline-block"></span> Putih: Belum Dijawab</div>
+        </div>
+        <button type="button" onclick="bukaModalSelesai()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-2xl shadow">Kumpulkan Ujian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HALAMAN HASIL & KIRIM WA ==================== -->
+  <section id="hal-hasil" class="hidden max-w-4xl mx-auto space-y-5">
+    <div class="bg-white rounded-3xl shadow-lg border border-blue-100 overflow-hidden">
+      <div id="res-banner" class="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white text-center">
+        <span id="res-mapel" class="inline-block bg-white/20 px-3.5 py-1 rounded-full text-xs font-bold uppercase mb-2">Hasil SAS</span>
+        <h2 id="res-nama" class="text-2xl font-extrabold">Nama Siswa</h2>
+        <p id="res-meta" class="text-xs sm:text-sm text-white/90 mt-0.5">Kelas 6A &bull; Absen 1</p>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-5">
+          <div class="bg-white text-slate-900 rounded-3xl px-7 py-3 shadow">
+            <span class="text-[11px] font-bold uppercase text-slate-400 block">Skor Akhir</span>
+            <strong id="res-skor" class="text-4xl sm:text-5xl font-black text-blue-700">100</strong>
+          </div>
+          <div class="text-center sm:text-left space-y-1.5">
+            <div id="res-status" class="inline-block bg-white/20 px-4 py-1.5 rounded-xl font-extrabold text-sm">Tuntas KKTP</div>
+            <p id="res-detail" class="text-xs sm:text-sm font-medium">Benar: 25 &bull; Salah: 0 &bull; KKTP: 75</p>
+            <p id="res-jujur" class="text-xs font-bold bg-black/20 px-3 py-1 rounded-lg inline-block">Kejujuran: Bersih (0 Pelanggaran)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-slate-700">Kirim hasil ujian ini ke WhatsApp Ibu <span id="lbl-guru-wa">Nurjanah, S.Pd</span>:</p>
+          <p id="res-kode" class="text-xs font-mono font-bold text-slate-500 mt-0.5">Kode: #SAS6-000</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="kirimWhatsApp()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm rounded-2xl shadow">Kirim Hasil ke WhatsApp Guru</button>
+          <button type="button" onclick="salinLaporan()" class="px-4 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm rounded-2xl">Salin Teks</button>
+          <button type="button" onclick="kembaliBeranda()" class="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-2xl">Beranda</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow border border-blue-100">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Pembahasan Soal</h3>
+        <div class="flex gap-1.5 text-xs font-bold">
+          <button type="button" id="flt-semua" onclick="filterPembahasan('all')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white">Semua (25)</button>
+          <button type="button" id="flt-salah" onclick="filterPembahasan('wrong')" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800">Yang Salah Saja</button>
+        </div>
+      </div>
+      <div id="list-pembahasan" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. HALAMAN MODE GURU ==================== -->
+  <section id="hal-guru" class="hidden space-y-5">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow border border-blue-100">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-800">Pengaturan Sekolah &amp; WhatsApp Guru</h2>
+          <p class="text-xs text-slate-500">Data default sudah terisi otomatis untuk SDN Bojong Rawalumbu II.</p>
+        </div>
+        <button type="button" onclick="bukaModeSiswa()" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-50 text-blue-700">&larr; Kembali ke Mode Siswa</button>
+      </div>
+
+      <form onsubmit="simpanPengaturan(event)" class="space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="font-bold block mb-1">Nama Sekolah</label><input type="text" id="cfg-school" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></div>
+          <div><label class="font-bold block mb-1">Nama Guru Kelas VI</label><input type="text" id="cfg-guru" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></div>
+          <div><label class="font-bold block mb-1">Nomor WhatsApp Guru</label><input type="tel" id="cfg-wa" required class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/40"></div>
+          <div><label class="font-bold block mb-1">Semester &amp; Tahun Ajaran</label><input type="text" id="cfg-sem" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></div>
+          <div><label class="font-bold block mb-1">Durasi Ujian (Menit)</label><input type="number" id="cfg-dur" min="5" max="180" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></div>
+          <div><label class="font-bold block mb-1">Target KKTP</label><input type="number" id="cfg-kktp" min="0" max="100" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300"></div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl shadow">Simpan Pengaturan</button>
+          <button type="button" onclick="unduhFileHTML()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow">Unduh File index.html Siap Bagikan</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow border border-blue-100">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h3 class="text-base font-extrabold text-slate-800">Rekap Nilai di Perangkat Ini</h3>
+        <div class="flex gap-2">
+          <button type="button" onclick="eksporCSV()" class="px-3.5 py-2 bg-emerald-600 text-white font-bold text-xs rounded-xl">Export CSV (Excel)</button>
+          <button type="button" onclick="hapusNilai()" class="px-3.5 py-2 bg-rose-100 text-rose-800 font-bold text-xs rounded-xl">Hapus Riwayat</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 border-y border-slate-300">
+              <th class="py-2 px-2">No</th>
+              <th class="py-2 px-2">Nama Siswa</th>
+              <th class="py-2 px-2">Kelas/Absen</th>
+              <th class="py-2 px-2">Mapel</th>
+              <th class="py-2 px-2">Skor</th>
+              <th class="py-2 px-2">Status</th>
+              <th class="py-2 px-2">Kejujuran</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-nilai" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL KONFIRMASI KUMPULKAN -->
+<div id="modal-selesai" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl">
+    <h3 class="text-lg font-extrabold text-slate-800 mb-1">Kumpulkan Jawaban Ujian?</h3>
+    <p class="text-xs text-slate-500 mb-4">Periksa kembali jumlah jawaban kamu sebelum dikumpulkan.</p>
+    <div class="grid grid-cols-3 gap-2 mb-5">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><span class="text-[10px] font-bold text-emerald-700 block">Terjawab</span><strong id="m-jawab" class="text-lg text-emerald-900">0</strong></div>
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-2"><span class="text-[10px] font-bold text-amber-700 block">Ragu-Ragu</span><strong id="m-ragu" class="text-lg text-amber-900">0</strong></div>
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><span class="text-[10px] font-bold text-rose-700 block">Kosong</span><strong id="m-kosong" class="text-lg text-rose-900">0</strong></div>
+    </div>
+    <div class="flex gap-2">
+      <button type="button" onclick="tutupModal('modal-selesai')" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700">Cek Lagi</button>
+      <button type="button" onclick="tutupModal('modal-selesai'); selesaikanUjian(false);" class="flex-1 py-2.5 rounded-xl font-extrabold text-sm bg-emerald-600 text-white shadow">Ya, Kumpulkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PIN GURU -->
+<div id="modal-pin" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+    <h3 class="text-lg font-extrabold text-slate-800 mb-1">Masuk Mode Guru</h3>
+    <p class="text-xs text-slate-500 mb-4">Masukkan PIN Guru (Default: <strong>1234</strong>)</p>
+    <form onsubmit="cekPinGuru(event)" class="space-y-3">
+      <input type="password" id="inp-pin" placeholder="1234" class="w-full px-4 py-3 text-center tracking-widest font-black text-lg rounded-2xl border-2 border-slate-300 focus:border-blue-500 outline-none">
+      <p id="err-pin" class="hidden text-xs font-bold text-rose-600">PIN salah! Masukkan 1234.</p>
+      <div class="flex gap-2">
+        <button type="button" onclick="tutupModal('modal-pin')" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700">Batal</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl font-extrabold text-sm bg-blue-600 text-white">Masuk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- OVERLAY PERINGATAN ANTI-CONTEK -->
+<div id="overlay-ac" class="hidden fixed inset-0 bg-rose-950/95 z-50 flex items-center justify-center p-4 no-select">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center border-4 border-rose-500 shadow-2xl">
+    <span id="ac-badge" class="inline-block bg-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">Peringatan 1 / 3</span>
+    <h3 class="text-xl font-extrabold text-slate-900 mb-2">Aktivitas Dilarang Terdeteksi!</h3>
+    <p id="ac-pesan" class="text-sm text-slate-700 mb-4">Kamu keluar dari layar ujian atau membuka jendela melayang (Floating Window / Split-Screen).</p>
+    <p class="text-xs bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900 mb-4">Tutup jendela melayang dan kembali ke layar penuh. Pada pelanggaran ke-3 ujian otomatis dikumpulkan paksa.</p>
+    <button type="button" onclick="lanjutDariPeringatan()" class="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-extrabold rounded-2xl">Tutup Peringatan &amp; Lanjut Ujian</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold shadow-lg"></div>
+
+<script>
+const CFG_DEFAULT = {
+  school: 'SDN BOJONG RAWALUMBU II',
+  guru: 'Nurjanah, S.Pd',
+  wa: '081917775365',
+  sem: 'Semester Ganjil (SAS) 2026/2027',
+  dur: 60,
+  kktp: 75,
+  acMax: 3,
+  pin: '1234'
+};
+
+// BANK 75 SOAL (25 MTK, 25 BINDO, 25 IPAS) - FORMAT ARRAY BERSIH
+const BANK_SOAL = {
+  mtk: [
+    ['TP 1.1 Perkalian pecahan dengan bilangan asli','','Bentuk penjumlahan 3/8 + 3/8 + 3/8 + 3/8 + 3/8 jika ditulis sebagai perkalian bilangan asli dengan pecahan adalah ....',['5 x 3/8 = 15/8','3 x 5/8 = 15/8','5 x 3/8 = 8/8','8 x 3/5 = 24/5'],0,'Ada 5 suku pecahan 3/8 yang dijumlahkan sehingga 5 x 3/8 = 15/8.'],
+    ['TP 1.1 Perkalian pecahan dengan bilangan asli','','Hasil dari 4/9 x 6 dalam bentuk pecahan campuran paling sederhana adalah ....',['2 1/3','2 2/3','3 1/3','2 4/9'],1,'(4 x 6)/9 = 24/9 = 8/3 = 2 2/3.'],
+    ['TP 1.1 Perkalian bilangan asli dengan pecahan campuran','','Hasil dari 8 x 2 3/4 adalah ....',['16 3/4','20','22','24'],2,'2 3/4 = 11/4, maka 8 x 11/4 = 88/4 = 22.'],
+    ['TP 1.1 Soal cerita perkalian pecahan','','Ibu membuat 12 loyang kue. Setiap loyang memerlukan 3/5 kg tepung terigu. Total tepung yang dibutuhkan Ibu adalah ....',['6 2/5 kg','7 1/5 kg','7 3/5 kg','8 1/5 kg'],1,'12 x 3/5 = 36/5 = 7 1/5 kg.'],
+    ['TP 1.2 Pembagian pecahan dengan bilangan asli','','Siti memiliki 3/4 bagian semangka yang dibagikan sama rata kepada 3 adiknya. Bagian setiap adik adalah ....',['1/4 bagian','1/3 bagian','3/4 bagian','9/4 bagian'],0,'3/4 : 3 = 3/4 x 1/3 = 1/4 bagian.'],
+    ['TP 1.2 Pembagian pecahan biasa dengan bilangan asli','','Hasil dari 5/6 : 10 adalah ....',['1/12','1/6','1/10','25/3'],0,'5/6 : 10 = 5/6 x 1/10 = 5/60 = 1/12.'],
+    ['TP 1.2 Pembagian bilangan asli dengan pecahan','','Hasil dari 6 : 3/4 adalah ....',['4 1/2','6','8','9'],2,'6 : 3/4 = 6 x 4/3 = 24/3 = 8.'],
+    ['TP 1.2 Soal cerita pembagian pecahan','','Pita sepanjang 4/5 meter dipotong menjadi 4 bagian sama panjang. Panjang setiap potongan pita adalah ....',['1/5 meter','2/5 meter','1/4 meter','16/5 meter'],0,'4/5 : 4 = 4/5 x 1/4 = 1/5 meter.'],
+    ['TP 1.3 Mengubah pecahan menjadi desimal','','Bentuk bilangan desimal dari pecahan 3/5 adalah ....',['0,3','0,5','0,6','3,5'],2,'3/5 = 6/10 = 0,6.'],
+    ['TP 1.3 Mengubah pecahan campuran ke desimal','','Jarak rumah Edo ke sekolah adalah 2 1/2 km. Bentuk desimal dari jarak tersebut adalah ....',['2,1 km','2,2 km','2,5 km','2,8 km'],2,'2 1/2 = 2 + 5/10 = 2,5 km.'],
+    ['TP 1.3 Membandingkan bilangan desimal','','Tanda perbandingan yang tepat untuk 4,7 .... 4,2 adalah ....',['<','>','=','<='],1,'Nilai satuan sama (4), sedangkan persepuluhan 7 > 2, sehingga 4,7 > 4,2.'],
+    ['TP 1.3 Mengurutkan bilangan desimal','','Hasil lompatan jauh: Beni 3,4 m; Udin 2,9 m; Lani 3,1 m; Dayu 2,8 m. Urutan siswa dari lompatan terkecil ke terjauh adalah ....',['Beni, Lani, Udin, Dayu','Dayu, Udin, Lani, Beni','Udin, Dayu, Lani, Beni','Dayu, Lani, Udin, Beni'],1,'Urutan terkecil ke terbesar: 2,8 (Dayu) < 2,9 (Udin) < 3,1 (Lani) < 3,4 (Beni).'],
+    ['TP 1.3 Mengurutkan pecahan dan desimal','','Perhatikan bilangan: 1,4 ; 6/5 ; 0,9 ; 1 3/10. Urutan dari yang terbesar ke terkecil adalah ....',['1,4 ; 1 3/10 ; 6/5 ; 0,9','1 3/10 ; 1,4 ; 6/5 ; 0,9','6/5 ; 1,4 ; 1 3/10 ; 0,9','0,9 ; 6/5 ; 1 3/10 ; 1,4'],0,'Ubah ke desimal: 1,4 ; 6/5=1,2 ; 0,9 ; 1 3/10=1,3. Urutan terbesar: 1,4 ; 1,3 ; 1,2 ; 0,9.'],
+    ['TP 2.1 Memahami konsep rasio','','Dalam keranjang terdapat 12 apel dan 18 jeruk. Rasio paling sederhana dari banyak apel terhadap jeruk adalah ....',['2 : 3','3 : 2','2 : 5','4 : 6'],0,'12 : 18 dibagi FPB 6 menjadi 2 : 3.'],
+    ['TP 2.1 Menggunakan bahasa rasio','','Rasio siswa laki-laki terhadap perempuan di kelas 6A adalah 3 : 4. Arti pernyataan tersebut adalah ....',['Setiap 3 siswa perempuan ada 4 siswa laki-laki','Setiap 3 siswa laki-laki terdapat 4 siswa perempuan','Jumlah siswa kelas 6A pasti 7 anak','Siswa laki-laki lebih banyak dari perempuan'],1,'Rasio 3 : 4 (laki-laki : perempuan) artinya setiap 3 siswa laki-laki terdapat 4 siswa perempuan.'],
+    ['TP 2.1 Rasio bagian terhadap keseluruhan','','Di kotak pensil ada 4 spidol biru dan 6 spidol hitam. Rasio spidol biru terhadap seluruh spidol adalah ....',['4 : 6','2 : 3','2 : 5','3 : 5'],2,'Total spidol = 4 + 6 = 10. Rasio biru : seluruh = 4 : 10 = 2 : 5.'],
+    ['TP 2.1 Menghitung besaran dengan rasio','','Rasio umur Rina dan Kakaknya adalah 2 : 5. Jika jumlah umur mereka 28 tahun, umur Rina adalah ....',['8 tahun','10 tahun','14 tahun','20 tahun'],0,'Jumlah rasio = 2 + 5 = 7 bagian. 1 bagian = 28 : 7 = 4 tahun. Umur Rina = 2 x 4 = 8 tahun.'],
+    ['TP 2.2 Kesamaan rasio dengan tabel rasio','Tabel Resep Sirup:\nSirup (gelas): 2 | 4 | 6\nAir (gelas):   5 | ... | 15','Agar rasa manis tetap sama sesuai tabel rasio di atas, takaran air untuk 4 gelas sirup adalah ....',['8 gelas','10 gelas','12 gelas','14 gelas'],1,'Sirup dikali 2 (2 ke 4), maka air juga dikali 2: 5 x 2 = 10 gelas.'],
+    ['TP 2.2 Melengkapi tabel rasio harga','Tabel Harga Pensil:\nJumlah Pensil: 3 | 9 | 15\nHarga: Rp6.000 | Rp18.000 | A','Nilai pengganti huruf A untuk harga 15 pensil pada tabel rasio di atas adalah ....',['Rp24.000','Rp27.000','Rp30.000','Rp36.000'],2,'3 pensil x 5 = 15 pensil, maka Rp6.000 x 5 = Rp30.000.'],
+    ['TP 2.2 Tabel rasio campuran cat','Tabel Cat Hijau:\nCat Kuning: 3 | B | 12\nCat Biru:   4 | 12 | 16','Banyak cat kuning (huruf B) agar menghasilkan warna hijau yang sama adalah ....',['6 kaleng','8 kaleng','9 kaleng','10 kaleng'],2,'Cat biru 4 ke 12 (dikali 3), maka cat kuning 3 x 3 = 9 kaleng.'],
+    ['TP 2.2 Mengidentifikasi rasio senilai','','Pasangan rasio berikut yang memiliki kesamaan rasio (senilai) dengan 4 : 7 adalah ....',['8 : 12','12 : 21','16 : 24','20 : 28'],1,'Kalikan kedua suku pada 4 : 7 dengan 3 menghasilkan 12 : 21.'],
+    ['TP 2.3 Menentukan rasio satuan harga','','Ayah membeli 6 buku tulis seharga Rp27.000. Rasio satuan harga untuk 1 buku tulis adalah ....',['Rp4.000 / buku','Rp4.500 / buku','Rp5.000 / buku','Rp5.500 / buku'],1,'Rp27.000 : 6 buku = Rp4.500 per buku.'],
+    ['TP 2.3 Rasio satuan jarak tempuh','','Sebuah mobil menempuh jarak 180 km dalam waktu 3 jam. Rasio satuan jarak setiap 1 jam adalah ....',['50 km/jam','55 km/jam','60 km/jam','65 km/jam'],2,'180 km : 3 jam = 60 km/jam.'],
+    ['TP 2.3 Rasio satuan bahan bakar','','Motor Pak Budi menghabiskan 4 liter bensin untuk jarak 164 km. Rasio satuan jarak per 1 liter bensin adalah ....',['38 km/liter','41 km/liter','42 km/liter','44 km/liter'],1,'164 km : 4 liter = 41 km/liter.'],
+    ['TP 2.3 Membandingkan penawaran terbaik','','Toko A menjual 4 kg jeruk seharga Rp64.000, sedangkan Toko B menjual 5 kg jeruk seharga Rp75.000. Berdasarkan rasio satuan per kg, pernyataan yang benar adalah ....',['Toko A lebih murah karena harga satuannya Rp15.000/kg','Toko B lebih murah karena harga satuannya Rp15.000/kg sedangkan Toko A Rp16.000/kg','Harga satuan kedua toko sama yaitu Rp16.000/kg','Toko B lebih mahal karena total bayarnya lebih besar'],1,'Toko A = Rp64.000 : 4 = Rp16.000/kg. Toko B = Rp75.000 : 5 = Rp15.000/kg. Jadi Toko B lebih murah.']
+  ],
+  bindo: [
+    ['Teks eksplanasi sederhana','Pelangi terjadi ketika cahaya matahari melewati tetesan air hujan di atmosfer. Cahaya putih dibiaskan saat memasuki tetesan air lalu dipantulkan di dalamnya sehingga terurai menjadi tujuh spektrum warna.','Berdasarkan teks di atas, penyebab utama terurainya cahaya matahari menjadi tujuh warna pelangi adalah ....',['Awan mendung menutupi matahari','Cahaya matahari mengalami pembiasan dan pemantulan di dalam tetesan air hujan','Suhu udara turun drastis setelah hujan','Tetesan air hujan menguap ke langit'],1,'Kalimat kedua menjelaskan cahaya dibiaskan dan dipantulkan di dalam tetesan air hujan.'],
+    ['Struktur pernyataan umum teks eksplanasi','Gerhana bulan total adalah peristiwa terhalangnya cahaya matahari oleh bumi sehingga tidak semuanya sampai ke bulan. Fenomena ini terjadi pada fase bulan purnama.','Dalam struktur teks eksplanasi, paragraf di atas termasuk bagian ....',['Deretan penjelas','Pernyataan umum','Interpretasi','Orientasi tokoh'],1,'Paragraf berisi definisi dan gambaran umum fenomena gerhana bulan total (pernyataan umum).'],
+    ['Struktur deretan penjelas teks eksplanasi','(1) Tanah longsor adalah perpindahan material lereng ke bawah. (2) Hujan lebat di bukit gundul membuat air meresap cepat ke tanah. (3) Akibatnya, bobot tanah bertambah sehingga lereng runtuh. (4) Oleh karena itu, mari menanam pohon.','Kalimat yang merupakan bagian deretan penjelas (urutan sebab-akibat) adalah nomor ....',['(1) dan (2)','(2) dan (3)','(3) dan (4)','(1) dan (4)'],1,'Kalimat (2) dan (3) menjelaskan proses sebab-akibat terjadinya tanah longsor.'],
+    ['Konjungsi kausalitas teks eksplanasi','Saluran drainase perkotaan banyak tersumbat sampah plastik; ..., aliran air hujan meluap dan menggenangi jalan raya.','Kata penghubung (konjungsi) kausalitas yang paling tepat melengkapi kalimat di atas adalah ....',['meskipun demikian','akibatnya','sebelumnya','sedangkan'],1,'Konjungsi akibatnya menyatakan hubungan sebab-akibat antara saluran tersumbat dan genangan air.'],
+    ['Konjungsi kronologis teks eksplanasi','Air laut menguap terkena panas matahari membentuk uap air. ..., uap air yang naik mengalami pendinginan hingga menjadi awan.','Kata penghubung kronologis yang tepat untuk melengkapi bagian rumpang tersebut adalah ....',['Selanjutnya','Sebab','Padahal','Kecuali'],0,'Kata Selanjutnya menyatakan urutan waktu (kronologis) tahapan siklus air.'],
+    ['Kosakata baku teks eksplanasi','Para ilmuwan mengamati aktifitas gunung berapi menggunakan alat seismograf.','Perbaikan penulisan kata tidak baku aktifitas pada kalimat di atas adalah ....',['aktivitas','aktifvitas','aktipitas','aktivity'],0,'Bentuk baku sesuai KBBI adalah aktivitas menggunakan huruf v.'],
+    ['Kosakata baku dalam kalimat','','Kalimat di bawah ini yang menggunakan kosakata baku secara tepat adalah ....',['Energi listrik disimpan di dalam baterei.','Proses fotosintesis dipengaruhi oleh intensitas cahaya matahari.','Gempa terjadi di lapisan atmosfir bumi.','Perubahan iklim ekstrim merugikan petani.'],1,'Fotosintesis dan intensitas adalah kata baku; bentuk baku lainnya: baterai, atmosfer, ekstrem.'],
+    ['Simpulan teks eksplanasi','Pada siang hari daratan lebih cepat panas daripada laut sehingga bertiup angin laut. Pada malam hari terjadi angin darat yang dimanfaatkan nelayan tradisional untuk melaut.','Simpulan yang sesuai dengan isi teks eksplanasi tersebut adalah ....',['Nelayan melaut pada siang hari memakai angin laut','Lautan lebih cepat panas pada siang hari','Perbedaan suhu darat dan laut memicu angin darat dan angin laut yang bermanfaat bagi nelayan','Angin darat bertiup dari laut ke darat'],2,'Simpulan merangkum penyebab perbedaan suhu darat-laut serta manfaatnya bagi nelayan.'],
+    ['Menulis teks eksplanasi secara runtut','(1) Titik air di awan jatuh sebagai hujan.\n(2) Panas matahari menyebabkan air menguap.\n(3) Uap air naik dan mengembun menjadi awan.\n(4) Hujan adalah bagian penting siklus air di bumi.','Urutan kalimat yang tepat agar menjadi teks eksplanasi yang runtut adalah ....',['(4) - (2) - (3) - (1)','(2) - (4) - (1) - (3)','(4) - (1) - (2) - (3)','(2) - (3) - (4) - (1)'],0,'(4) pernyataan umum, diikuti tahapan proses (2) penguapan, (3) pengembunan, dan (1) hujan.'],
+    ['Menjawab pertanyaan teks eksplanasi','Korsleting listrik sering terjadi akibat kabel terkelupas atau pemasangan steker bertumpuk pada satu stopkontak.','Pertanyaan yang jawabannya terdapat secara langsung pada kalimat di atas adalah ....',['Berapa biaya perbaikan listrik?','Apa penyebab terjadinya korsleting listrik?','Siapa petugas pemadam yang datang?','Kapan meteran listrik diganti?'],1,'Penyebab korsleting (kabel terkelupas dan steker bertumpuk) tertulis langsung di teks.'],
+    ['Ciri teks eksplanasi','','Ciri utama dari teks eksplanasi adalah ....',['Berisi kisah khayalan hewan berbicara','Memuat langkah-langkah memasak','Menjelaskan proses terjadinya fenomena alam atau sosial berdasarkan fakta','Membujuk pembaca membeli barang'],2,'Teks eksplanasi menjelaskan proses mengapa dan bagaimana suatu fenomena terjadi secara faktual.'],
+    ['Pertanyaan tersirat dari infografis','<div class="bg-sky-50 border border-sky-200 rounded-2xl p-3"><p class="text-xs font-bold text-sky-800 mb-2">Infografis Sekolah Sehat:</p><svg viewBox="0 0 360 80" class="w-full max-w-sm mx-auto bg-white rounded-xl p-1"><rect x="8" y="8" width="105" height="64" rx="8" fill="#dbeafe"/><text x="60" y="34" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e40af">1. Bawa Tumbler</text><text x="60" y="50" font-size="8" text-anchor="middle" fill="#334155">Isi ulang gratis</text><rect x="127" y="8" width="105" height="64" rx="8" fill="#dcfce7"/><text x="180" y="34" font-size="10" font-weight="bold" text-anchor="middle" fill="#166534">2. Pilah Sampah</text><text x="180" y="50" font-size="8" text-anchor="middle" fill="#334155">Organik &amp; Plastik</text><rect x="246" y="8" width="105" height="64" rx="8" fill="#fef3c7"/><text x="298" y="34" font-size="10" font-weight="bold" text-anchor="middle" fill="#92400e">3. Kotak Bekal</text><text x="298" y="50" font-size="8" text-anchor="middle" fill="#334155">Kurangi plastik</text></svg></div>','Pesan tersirat yang disampaikan kepada siswa melalui infografis di atas adalah ....',['Kantin dilarang menjual minuman','Siswa diajak mengurangi sampah plastik sekali pakai dengan membawa wadah pakai ulang dan memilah sampah','Setiap kelas harus membeli tempat sampah baru','Air minum hanya untuk kelas 6'],1,'Ketiga ajakan gambar secara tersirat mendorong pengurangan sampah plastik di sekolah.'],
+    ['Pertanyaan tersirat dari poster','<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3"><p class="text-xs font-bold text-amber-800 mb-2">Poster Hemat Energi:</p><svg viewBox="0 0 360 76" class="w-full max-w-sm mx-auto bg-white rounded-xl p-1"><circle cx="44" cy="38" r="24" fill="#fef08a" stroke="#eab308" stroke-width="2"/><text x="44" y="42" font-size="9" font-weight="bold" text-anchor="middle" fill="#854d0e">MATIKAN!</text><text x="212" y="28" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">1 Lampu Dimatikan Saat Siang =</text><text x="212" y="45" font-size="9" font-weight="bold" text-anchor="middle" fill="#047857">Menyelamatkan Bumi &amp; Hemat Listrik</text><text x="212" y="61" font-size="8" text-anchor="middle" fill="#475569">Matikan lampu dan kipas sebelum pulang!</text></svg></div>','Berdasarkan poster di atas, makna tersirat dari slogan tersebut adalah ....',['Lampu hanya boleh menyala pagi hari','Kebiasaan sederhana mematikan alat listrik yang tidak terpakai turut menjaga kelestarian bumi','Bumi menjadi gelap jika lampu dimatikan','Kipas angin tidak perlu dimatikan'],1,'Poster menyiratkan bahwa tindakan hemat listrik berdampak positif bagi kelestarian lingkungan.'],
+    ['Pertanyaan tersirat dari ilustrasi','Ilustrasi: Warga desa kerja bakti Minggu pagi. Bapak-bapak membersihkan selokan, ibu-ibu menyiapkan minuman hangat, dan anak-anak mengumpulkan ranting pohon sambil tersenyum gembira.','Nilai tersirat yang tampak pada ilustrasi kegiatan warga tersebut adalah ....',['Pekerjaan berat terasa ringan dan menyenangkan bila dikerjakan bergotong royong','Hanya anak-anak yang membersihkan desa','Selokan tersumbat karena tidak rapat','Kerja bakti hanya saat kemarau'],0,'Pembagian tugas bersama dengan gembira menyiratkan nilai gotong royong.'],
+    ['Pertanyaan isi cerita rakyat','Setelah menjadi saudagar kaya raya, kapal Malin Kundang berlabuh di kampungnya. Ketika ibunya yang berpakaian lusuh datang memeluknya, Malin merasa malu di hadapan istrinya dan mengusir ibunya.','Mengapa Malin Kundang bersikap kasar dan tidak mengakui ibunya?',['Ia lupa jalan pulang ke kampungnya','Ia merasa malu melihat keadaan ibunya yang miskin dan berpakaian lusuh','Ibunya melarang Malin berdagang','Ia tidak mengenal wajah ibunya'],1,'Malin merasa malu di hadapan istrinya melihat ibunya yang berpakaian lusuh.'],
+    ['Pertanyaan inferensial nilai cerita rakyat','Melihat candi hampir selesai dibangun Bandung Bondowoso, Rara Jonggrang menyuruh gadis desa menumbuk lesung dan membakar jerami agar ayam berkokok seolah pagi tiba. Mengetahui kecurangan itu, Bandung Bondowoso murka.','Nilai moral inferensial yang dapat dipetik dari kutipan cerita rakyat di atas adalah ....',['Kita harus pandai mencari alasan menghindari janji','Kejujuran harus dijunjung tinggi karena kecurangan akan merugikan diri sendiri','Membangun candi sebaiknya siang hari','Boleh ingkar janji jika syaratnya berat'],1,'Kecurangan Rara Jonggrang justru memicu kemarahan dan akibat buruk bagi dirinya.'],
+    ['Keteladanan nilai cerita rakyat','Ketika raksasa Buto Ijo datang menagih janji, Timun Mas tidak bersembunyi. Ia menghadapi raksasa dengan bekal empat bungkusan ajaib dan kecerdikannya hingga selamat.','Sikap keteladanan tokoh Timun Mas yang patut dicontoh adalah ....',['Bergantung sepenuhnya pada orang lain','Berani menghadapi tantangan dengan kecerdikan dan ketenangan','Melarikan diri dari tanggung jawab','Mengandalkan kekuatan fisik semata'],1,'Timun Mas berani dan cerdik mencari solusi saat menghadapi bahaya.'],
+    ['Makna konotatif dalam cerita rakyat','Sejak ayahnya wafat, pemuda yang rajin itu menjadi tulang punggung bagi ibu dan ketiga adiknya.','Makna ungkapan (konotatif) tulang punggung pada kalimat tersebut adalah ....',['Bagian kerangka tubuh di belakang badan','Orang yang menjadi penopang utama atau pencari nafkah keluarga','Anak sulung yang paling disayangi','Pemimpin pasukan kerajaan'],1,'Tulang punggung bermakna konotatif penopang utama kehidupan keluarga.'],
+    ['Makna konotatif ungkapan cerita rakyat','Setelah sukses menjadi pedagang di kota, pemuda itu menjadi besar kepala dan melupakan sahabat lamanya.','Arti ungkapan besar kepala pada kalimat di atas adalah ....',['Sakit kepala parah','Sombong atau angkuh','Sangat cerdas','Keras kemauan'],1,'Ungkapan besar kepala bermakna kias sombong atau angkuh.'],
+    ['Membedakan makna denotatif dan konotatif','','Kalimat di bawah ini yang menggunakan kata bermakna denotatif (makna sebenarnya) adalah ....',['Pangeran menjadi kambing hitam atas hilangnya pusaka.','Paman membawa buah tangan berupa kue lapis.','Petani memetik buah mangga yang sudah matang di kebun.','Rakyat dirugikan oleh pejabat bermuka dua.'],2,'Buah mangga bermakna sebenarnya (denotatif), sedangkan lainnya bermakna kias (konotatif).'],
+    ['Makna konotatif ungkapan kerja keras','Setiap hari Pak Tani banting tulang menggarap sawahnya agar panen mencukupi kebutuhan warga.','Makna ungkapan banting tulang pada kalimat tersebut adalah ....',['Mengalami kecelakaan kerja','Bekerja keras dengan sekuat tenaga','Beristirahat di sawah','Menjual panen ke pasar'],1,'Banting tulang bermakna bekerja keras dengan sekuat tenaga.'],
+    ['Gagasan latar cerita rakyat','Matahari mulai condong ke barat, memancarkan cahaya jingga di atas Danau Toba yang tenang. Toba duduk termenung di tepi perahu kayunya.','Latar waktu dan suasana yang tergambar dalam kutipan cerita tersebut adalah ....',['Pagi hari yang ramai dan gembira','Sore hari menjelang senja dengan suasana tenang dan sendu','Tengah malam yang mencekam','Siang terik di pasar yang ramai'],1,'Matahari condong ke barat dan cahaya jingga menandakan sore hari dengan suasana tenang dan sendu.'],
+    ['Kosakata baku cerita rakyat','Sang Raja memberikan nasehat kepada prajurit agar menjaga ketentraman negeri.','Perbaikan penulisan dua kata tidak baku pada kalimat di atas yang tepat adalah ....',['nasihat dan ketenteraman','nasehat dan ketentraman','nasihat dan ketentraman','nashiat dan ketenteraman'],0,'Penulisan baku sesuai KBBI adalah nasihat dan ketenteraman.'],
+    ['Watak tokoh cerita rakyat','Meskipun diperlakukan tidak adil oleh saudara tirinya, Bawang Putih tetap bertutur kata lembut dan membantu pekerjaan rumah dengan ikhlas.','Watak tokoh Bawang Putih berdasarkan kutipan cerita tersebut adalah ....',['Pemarah dan pendendam','Sabar, rendah hati, dan ikhlas','Sombong dan keras kepala','Pemalas dan suka mengeluh'],1,'Bertutur lembut dan membantu dengan ikhlas menunjukkan watak sabar, rendah hati, dan ikhlas.'],
+    ['Gagasan kelanjutan cerita rakyat','Kancil melihat kura-kura terjebak di lubang lumpur yang dalam, sementara langkah harimau semakin mendekat.','Gagasan kelanjutan cerita yang paling sesuai dengan karakter cerdik Kancil adalah ....',['Kancil meninggalkan kura-kura sendirian','Kancil segera mencari dahan kayu panjang untuk menarik kura-kura keluar sebelum harimau tiba','Kancil ikut melompat ke lubang lumpur tanpa alat','Kancil menyerahkan kura-kura kepada harimau'],1,'Kancil memanfaatkan dahan kayu secara cerdik untuk menolong sahabatnya.']
+  ],
+  ipas: [
+    ['TP 6.1 Organ pencernaan dan fungsinya','','Urutan saluran pencernaan makanan pada manusia dari awal masuk hingga sisa makanan dikeluarkan adalah ....',['Mulut - tenggorokan - lambung - usus besar - usus halus - anus','Mulut - kerongkongan - lambung - usus halus - usus besar - anus','Mulut - kerongkongan - usus halus - lambung - usus besar - anus','Mulut - lambung - kerongkongan - usus halus - usus besar - anus'],1,'Urutan pencernaan: mulut - kerongkongan - lambung - usus halus - usus besar - anus.'],
+    ['TP 6.1 Proses pencernaan di mulut','','Saat mengunyah nasi putih cukup lama, nasi terasa agak manis karena enzim amilase (ptialin) di dalam mulut mengubah ....',['Protein menjadi asam amino','Lemak menjadi asam lemak','Zat tepung (amilum) menjadi zat gula sederhana','Susu menjadi kasein'],2,'Enzim amilase pada air ludah memecah amilum (karbohidrat) menjadi gula sederhana.'],
+    ['TP 6.1 Proses pencernaan di lambung','','Fungsi utama asam klorida (HCl) yang dihasilkan oleh dinding lambung manusia adalah ....',['Menyerap sari-sari makanan ke pembuluh darah','Membunuh kuman penyakit yang masuk bersama makanan dan mengasamkan makanan','Mengatur kadar air pada sisa makanan','Mengubah lemak menjadi emulsi lemak'],1,'Asam lambung (HCl) membunuh kuman penyakit dan mengaktifkan enzim pepsin.'],
+    ['TP 6.1 Fungsi usus halus dan usus besar','','Penyerapan sari-sari makanan terjadi pada organ ...., sedangkan penyerapan kembali air dan pembusukan sisa makanan terjadi pada organ ....',['Lambung ; usus halus','Usus halus ; usus besar','Usus besar ; usus halus','Kerongkongan ; lambung'],1,'Usus halus menyerap sari makanan; usus besar menyerap air dan membusukkan sisa makanan.'],
+    ['TP 6.1 Kandungan gizi bahan makanan','','Zat gizi yang berfungsi sebagai zat pembangun tubuh dan mengganti sel rusak adalah protein. Kelompok makanan sumber protein adalah ....',['Nasi putih, kentang, singkong, dan roti','Telur, ikan, daging ayam, tahu, dan tempe','Mentega, minyak kelapa, dan margarin','Air mineral dan garam'],1,'Telur, ikan, daging, tahu, dan tempe merupakan sumber protein hewani dan nabati.'],
+    ['TP 6.1 Kandungan gizi vitamin','','Beni sering mengalami sariawan dan gusi berdarah. Ia disarankan memperbanyak konsumsi jeruk dan jambu biji karena kaya akan ....',['Karbohidrat','Lemak jenuh','Vitamin C','Kalsium'],2,'Jeruk dan jambu biji kaya vitamin C untuk mencegah sariawan dan gusi berdarah.'],
+    ['TP 6.1 Gangguan sistem pencernaan (sembelit)','','Dayu jarang makan sayur dan buah serta kurang minum air putih sehingga sulit buang air besar. Gangguan pencernaan ini disebut ....',['Diare','Sembelit (konstipasi)','Maag (gastritis)','Usus buntu'],1,'Sembelit (konstipasi) terjadi akibat kurang serat dan cairan sehingga feses mengeras.'],
+    ['TP 6.1 Gangguan sakit maag','','Kebiasaan menunda jam makan dan terlalu sering makan makanan pedas atau asam memicu iritasi dinding lambung yang disebut ....',['Maag (gastritis)','Tifus','Disentri','Sariawan'],0,'Maag (gastritis) adalah peradangan dinding lambung akibat meningkatnya asam lambung.'],
+    ['TP 6.1 Cara menjaga kesehatan pencernaan','','Kebiasaan hidup sehat berikut yang paling tepat mencegah penyakit diare dan tifus adalah ....',['Makan dengan tergesa-gesa','Mencuci tangan pakai sabun sebelum makan dan memilih jajanan yang bersih tertutup','Minum minuman bersoda setiap hari','Langsung tidur setelah makan'],1,'Mencuci tangan pakai sabun dan menjaga kebersihan makanan mencegah bakteri penyebab diare dan tifus.'],
+    ['TP 6.2 Organ pernapasan dan fungsinya','','Fungsi utama rambut-rambut halus dan selaput lendir di dalam rongga hidung adalah ....',['Menukar gas oksigen dan karbon dioksida','Menyaring debu/kotoran serta melembapkan udara pernapasan','Menghasilkan suara','Memompa udara ke jantung'],1,'Rambut hidung dan selaput lendir menyaring debu serta menyesuaikan suhu dan kelembapan udara.'],
+    ['TP 6.2 Fungsi alveolus paru-paru','','Gelembung-gelembung halus di ujung bronkiolus yang menjadi tempat pertukaran gas oksigen (O2) dan karbon dioksida (CO2) bernama ....',['Trakea','Laring','Alveolus','Diafragma'],2,'Alveolus adalah kantung udara berdinding tipis tempat pertukaran O2 dan CO2.'],
+    ['TP 6.2 Urutan jalur pernapasan','','Urutan jalur masuknya udara pernapasan yang benar dari luar tubuh hingga ke paru-paru adalah ....',['Hidung - faring - laring - trakea - bronkus - bronkiolus - alveolus','Hidung - kerongkongan - trakea - bronkus - alveolus','Hidung - laring - faring - bronkus - trakea - alveolus','Hidung - trakea - bronkiolus - bronkus - alveolus'],0,'Urutan saluran pernapasan: hidung - faring - laring - trakea - bronkus - bronkiolus - alveolus.'],
+    ['TP 6.2 Mekanisme pernapasan perut','','Pada saat kita menarik napas (inspirasi) menggunakan pernapasan perut, perubahan yang terjadi adalah ....',['Otot diafragma melengkung ke atas dan rongga dada mengecil','Otot diafragma berkontraksi menjadi mendatar, rongga dada membesar, dan udara masuk','Otot diafragma berelaksasi sehingga udara keluar','Paru-paru mengempis'],1,'Saat inspirasi pernapasan perut, diafragma berkontraksi (mendatar) sehingga rongga dada membesar dan udara masuk.'],
+    ['TP 6.2 Gangguan sistem pernapasan (asma)','','Sesak napas disertai bunyi mengi karena saluran pernapasan menyempit akibat alergi debu atau udara dingin disebut ....',['Asma','Influenza','TBC','Sinusitis'],0,'Asma adalah penyempitan saluran napas akibat reaksi alergi pemicu seperti debu atau udara dingin.'],
+    ['TP 6.2 Gangguan pernapasan menular (TBC)','','Penyakit infeksi paru-paru menular yang disebabkan bakteri Mycobacterium tuberculosis dan dicegah dengan imunisasi BCG adalah ....',['Bronkitis','Tuberkulosis (TBC)','Emfisema','Asma'],1,'TBC disebabkan bakteri Mycobacterium tuberculosis dan dicegah dengan vaksin BCG.'],
+    ['TP 6.2 Bahaya asap rokok bagi pernapasan','','Zat beracun tar dan nikotin di dalam asap rokok berbahaya bagi sistem pernapasan karena dapat menyebabkan ....',['Peningkatan kapasitas oksigen alveolus','Kerusakan sel paru-paru, bronkitis, hingga kanker paru-paru','Penguatan otot diafragma','Pembersihan lendir tenggorokan'],1,'Tar merusak jaringan paru-paru dan memicu kanker paru, sedangkan nikotin menyempitkan pembuluh darah.'],
+    ['TP 6.2 Cara menjaga kesehatan pernapasan','','Tindakan nyata berikut yang tepat untuk menjaga kesehatan organ pernapasan adalah ....',['Membakar sampah plastik di halaman sekolah','Rutin berolahraga di udara segar, memakai masker saat berdebu, dan menanam pohon','Menutup rapat seluruh jendela sepanjang hari','Duduk di dekat orang merokok'],1,'Olahraga teratur, memakai masker di tempat berdebu, dan penghijauan menjaga kesehatan paru-paru.'],
+    ['TP 6.3 Peristiwa bersejarah perlawanan daerah','','Perang Diponegoro (1825-1830) di Yogyakarta dipicu oleh tindakan Belanda yang memasang patok pembangunan jalan melewati ....',['Pelabuhan dagang kerajaan','Tanah makam leluhur Pangeran Diponegoro di Tegalrejo tanpa izin','Benteng pesisir utara Jawa','Lahan perkebunan teh'],1,'Pemasangan patok jalan Belanda di atas makam leluhur Pangeran Diponegoro di Tegalrejo memicu Perang Diponegoro.'],
+    ['TP 6.3 Kondisi sosial ekonomi masa penjajahan','','Dampak sistem Tanam Paksa (Cultuurstelsel) yang diterapkan Belanda terhadap kondisi sosial ekonomi rakyat adalah ....',['Rakyat menjadi makmur dan kaya raya','Rakyat mengalami kemiskinan dan kelaparan karena sawah dipaksa ditanami tanaman ekspor untuk Belanda','Petani bebas memilih tanaman pangan sendiri','Pajak tanah dihapuskan'],1,'Tanam Paksa menyita lahan dan tenaga rakyat untuk tanaman ekspor sehingga memicu kemiskinan dan kelaparan.'],
+    ['TP 6.3 Kondisi pendidikan masa penjajahan','','Tokoh pelopor pendidikan yang mendirikan Perguruan Taman Siswa di Yogyakarta pada tahun 1922 agar rakyat pribumi dapat bersekolah adalah ....',['Ki Hajar Dewantara','Kapitan Pattimura','Sultan Hasanuddin','Pangeran Antasari'],0,'Ki Hajar Dewantara mendirikan Taman Siswa untuk memperjuangkan hak pendidikan bagi seluruh rakyat.'],
+    ['TP 6.3 Biografi pahlawan daerah Maluku','','Pahlawan dari Maluku yang memimpin perlawanan rakyat merebut Benteng Duurstede di Saparua pada tahun 1817 adalah ....',['Tuanku Imam Bonjol','Thomas Matulessy (Kapitan Pattimura)','I Gusti Ketut Jelantik','Sisingamangaraja XII'],1,'Kapitan Pattimura (Thomas Matulessy) memimpin rakyat Maluku merebut Benteng Duurstede pada Mei 1817.'],
+    ['TP 6.3 Biografi pahlawan daerah Aceh','','Pahlawan perempuan dari Aceh yang melanjutkan perang gerilya melawan Belanda di pedalaman hutan Aceh setelah Teuku Umar gugur adalah ....',['R.A. Kartini','Cut Nyak Dien','Dewi Sartika','Martha Christina Tiahahu'],1,'Cut Nyak Dien terus memimpin perlawanan gerilya rakyat Aceh melawan Belanda dengan gigih.'],
+    ['TP 6.3 Nilai-nilai kepahlawanan daerah','','Sultan Hasanuddin dari Gowa-Tallo dijuluki Ayam Jantan dari Timur karena keberaniannya menentang monopoli VOC. Nilai kepahlawanan beliau adalah ....',['Berani membela kedaulatan daerah dan pantang tunduk pada penjajah','Mengutamakan keuntungan pribadi','Mudah menyerah menghadapi lawan','Menutup hubungan dengan kerajaan lain'],0,'Sultan Hasanuddin meneladankan keberanian dan keteguhan mempertahankan kedaulatan rakyat.'],
+    ['TP 6.3 Warisan pahlawan bagi daerah setempat','','Nama pahlawan daerah sering diabadikan menjadi nama jalan utama, bandara, maupun monumen perjuangan dengan tujuan ....',['Sekadar menghias kota agar ramai','Mengenang jasa pahlawan dan menumbuhkan rasa cinta tanah air serta kebanggaan daerah','Memudahkan wisatawan mencari tempat belanja','Menggantikan seluruh nama desa'],1,'Pelestarian warisan sejarah bertujuan mengenang jasa pahlawan dan menumbuhkan jiwa nasionalisme.'],
+    ['TP 6.3 Pengaruh warisan pahlawan bagi daerah','','Wujud nyata siswa kelas 6 dalam meneruskan pengaruh positif warisan perjuangan pahlawan bagi perkembangan daerah masa kini adalah ....',['Belajar dengan tekun, menjaga kerukunan antarteman, dan melestarikan budaya daerah','Hanya berteman dengan teman sesuku','Mengabaikan kebersihan fasilitas umum','Melanggar tata tertib sekolah'],0,'Tekun belajar, hidup rukun, dan merawat budaya daerah merupakan cara siswa mengisi kemerdekaan.']
+  ]
+};
+
+const LABEL_MAPEL = { mtk: 'Matematika', bindo: 'Bahasa Indonesia', ipas: 'IPAS' };
+const KEY_CFG = 'cbt_sas_k6_cfg_v3';
+const KEY_NILAI = 'cbt_sas_k6_nilai_v3';
+
+let cfg = Object.assign({}, CFG_DEFAULT);
+let daftarNilai = [];
+let mapelAktif = 'mtk';
+let laporanTerakhir = null;
+let filterRev = 'all';
+
+let ujian = {
+  aktif: false,
+  mapelKode: 'mtk',
+  soalList: [],
+  nama: '',
+  absen: '',
+  kelas: '6A',
+  idx: 0,
+  jawaban: [],
+  ragu: [],
+  sisaDetik: 3600,
+  timerInt: null,
+  acInt: null,
+  pelanggaran: 0,
+  terakhirPelanggaran: 0,
+  dipaksa: false
+};
+
+let audioCtx = null;
+
+function muatData() {
+  try {
+    const sCfg = localStorage.getItem(KEY_CFG);
+    if (sCfg) cfg = Object.assign({}, CFG_DEFAULT, JSON.parse(sCfg));
+    const sNilai = localStorage.getItem(KEY_NILAI);
+    if (sNilai) daftarNilai = JSON.parse(sNilai) || [];
+  } catch (e) {}
+  perbaruiTampilanIdentitas();
+}
+
+function perbaruiTampilanIdentitas() {
+  document.getElementById('hdr-school').textContent = cfg.school + ' \u2022 ' + cfg.sem;
+  document.getElementById('badge-sekolah').textContent = cfg.school;
+  document.getElementById('sub-judul').textContent = 'Kelas VI (Fase C) \u2022 Kurikulum Merdeka \u2022 ' + cfg.sem;
+  document.getElementById('info-durasi').textContent = cfg.dur + ' Menit';
+  document.getElementById('info-kktp').textContent = cfg.kktp;
+  document.getElementById('lbl-guru-wa').textContent = cfg.guru;
+
+  document.getElementById('cfg-school').value = cfg.school;
+  document.getElementById('cfg-guru').value = cfg.guru;
+  document.getElementById('cfg-wa').value = cfg.wa;
+  document.getElementById('cfg-sem').value = cfg.sem;
+  document.getElementById('cfg-dur').value = cfg.dur;
+  document.getElementById('cfg-kktp').value = cfg.kktp;
+}
+
+function pilihMapel(kode) {
+  mapelAktif = kode;
+  ['mtk', 'bindo', 'ipas'].forEach(function(k) {
+    const card = document.getElementById('card-' + k);
+    const badge = document.getElementById('badge-' + k);
+    if (k === kode) {
+      card.className = 'text-left p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50 shadow-sm transition';
+      badge.className = 'text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-blue-600 text-white';
+    } else {
+      card.className = 'text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 transition';
+      badge.className = 'text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+    }
+  });
+}
+
+function mulaiUjian(e) {
+  e.preventDefault();
+  const nama = document.getElementById('inp-nama').value.trim();
+  const absen = document.getElementById('inp-absen').value.trim();
+  const kelas = document.getElementById('inp-kelas').value;
+  const list = BANK_SOAL[mapelAktif] || BANK_SOAL.mtk;
+
+  ujian = {
+    aktif: true,
+    mapelKode: mapelAktif,
+    soalList: list,
+    nama: nama,
+    absen: absen,
+    kelas: kelas,
+    idx: 0,
+    jawaban: new Array(list.length).fill(null),
+    ragu: new Array(list.length).fill(false),
+    sisaDetik: (parseInt(cfg.dur, 10) || 60) * 60,
+    timerInt: null,
+    acInt: null,
+    pelanggaran: 0,
+    terakhirPelanggaran: Date.now(),
+    dipaksa: false
+  };
+
+  siapkanAudio();
+  mintaFullscreen();
+
+  document.getElementById('ex-nama').textContent = nama;
+  document.getElementById('ex-mapel').textContent = LABEL_MAPEL[mapelAktif];
+  document.getElementById('ex-meta').textContent = 'Kelas ' + kelas + ' \u2022 Absen ' + absen;
+  document.getElementById('ac-status').textContent = 'Pelanggaran: 0 / ' + cfg.acMax;
+
+  document.getElementById('hal-login').classList.add('hidden');
+  document.getElementById('hal-hasil').classList.add('hidden');
+  document.getElementById('hal-ujian').classList.remove('hidden');
+
+  mulaiTimer();
+  tampilSoal();
+  tampilNavigasi();
+}
+
+function mulaiTimer() {
+  hentikanTimer();
+  updateTeksTimer();
+  ujian.timerInt = setInterval(function() {
+    ujian.sisaDetik--;
+    updateTeksTimer();
+    if (ujian.sisaDetik <= 0) {
+      tampilToast('Waktu habis! Jawaban dikumpulkan otomatis.');
+      selesaikanUjian(false);
+    }
+  }, 1000);
+
+  ujian.acInt = setInterval(function() {
+    if (!ujian.aktif) return;
+    const sw = window.screen.width || window.innerWidth;
+    const sh = window.screen.height || window.innerHeight;
+    if ((window.innerWidth / sw) < 0.80 || (window.innerHeight / sh) < 0.65) {
+      catatPelanggaran('Terdeteksi Jendela Melayang (Floating Window) atau Layar Belah (Split-Screen)! Tutup jendela melayang.');
+    }
+  }, 1000);
+}
+
+function hentikanTimer() {
+  if (ujian.timerInt) clearInterval(ujian.timerInt);
+  if (ujian.acInt) clearInterval(ujian.acInt);
+  ujian.timerInt = null;
+  ujian.acInt = null;
+}
+
+function updateTeksTimer() {
+  const s = Math.max(0, ujian.sisaDetik);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  document.getElementById('ex-timer').textContent = String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+function tampilSoal() {
+  const item = ujian.soalList[ujian.idx];
+  const tp = item[0];
+  const stim = item[1];
+  const teks = item[2];
+  const opsi = item[3];
+  const pilih = ujian.jawaban[ujian.idx];
+  const huruf = ['A', 'B', 'C', 'D'];
+
+  document.getElementById('q-no').textContent = ujian.idx + 1;
+  document.getElementById('q-tp').textContent = tp;
+
+  const boxStim = document.getElementById('q-stim');
+  if (stim) {
+    boxStim.classList.remove('hidden');
+    if (stim.trim().indexOf('<div') === 0) {
+      boxStim.innerHTML = stim;
+    } else {
+      boxStim.innerHTML = '<div class="bg-slate-50 border-l-4 border-blue-500 p-3.5 rounded-r-2xl text-xs sm:text-sm text-slate-700 whitespace-pre-line">' + amanHTML(stim) + '</div>';
+    }
+  } else {
+    boxStim.classList.add('hidden');
+    boxStim.innerHTML = '';
+  }
+
+  document.getElementById('q-teks').textContent = teks;
+  document.getElementById('q-opsi').innerHTML = opsi.map(function(teksOpsi, i) {
+    const aktif = pilih === i;
+    return '<button type="button" onclick="pilihJawaban(' + i + ')" class="w-full text-left p-3.5 rounded-2xl border-2 flex items-center gap-3 transition ' + (aktif ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-blue-300 bg-white') + '">' +
+      '<span class="w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ' + (aktif ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700') + '">' + huruf[i] + '</span>' +
+      '<span class="text-sm sm:text-base font-medium text-slate-800">' + amanHTML(teksOpsi) + '</span>' +
+    '</button>';
+  }).join('');
+
+  const btnRagu = document.getElementById('btn-ragu');
+  if (ujian.ragu[ujian.idx]) {
+    btnRagu.textContent = 'Ragu-Ragu (Aktif)';
+    btnRagu.className = 'px-4 py-2.5 rounded-2xl font-extrabold text-sm bg-amber-400 text-amber-950 border-2 border-amber-500';
+  } else {
+    btnRagu.textContent = 'Ragu-Ragu';
+    btnRagu.className = 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-amber-100 text-amber-900 border-2 border-amber-300';
+  }
+
+  document.getElementById('btn-prev').disabled = ujian.idx === 0;
+  if (ujian.idx === ujian.soalList.length - 1) {
+    document.getElementById('btn-next').classList.add('hidden');
+    document.getElementById('btn-selesai-akhir').classList.remove('hidden');
+  } else {
+    document.getElementById('btn-next').classList.remove('hidden');
+    document.getElementById('btn-selesai-akhir').classList.add('hidden');
+  }
+}
+
+function pilihJawaban(i) {
+  ujian.jawaban[ujian.idx] = i;
+  tampilSoal();
+  tampilNavigasi();
+}
+
+function tandaiRagu() {
+  ujian.ragu[ujian.idx] = !ujian.ragu[ujian.idx];
+  tampilSoal();
+  tampilNavigasi();
+}
+
+function geserSoal(delta) {
+  const baru = ujian.idx + delta;
+  if (baru >= 0 && baru < ujian.soalList.length) {
+    ujian.idx = baru;
+    tampilSoal();
+    tampilNavigasi();
+  }
+}
+
+function lompatSoal(i) {
+  ujian.idx = i;
+  tampilSoal();
+  tampilNavigasi();
+}
+
+function tampilNavigasi() {
+  const terjawab = ujian.jawaban.filter(function(x) { return x !== null; }).length;
+  document.getElementById('nav-progres').textContent = terjawab + ' / ' + ujian.soalList.length;
+  document.getElementById('nav-grid').innerHTML = ujian.soalList.map(function(_, i) {
+    let warna = 'bg-white border-2 border-slate-300 text-slate-700';
+    if (ujian.ragu[i]) warna = 'bg-amber-400 border-2 border-amber-500 text-amber-950';
+    else if (ujian.jawaban[i] !== null) warna = 'bg-emerald-500 border-2 border-emerald-600 text-white';
+    if (i === ujian.idx) warna += ' ring-4 ring-blue-500/40';
+    return '<button type="button" onclick="lompatSoal(' + i + ')" class="h-9 rounded-xl font-extrabold text-xs ' + warna + '">' + (i + 1) + '</button>';
+  }).join('');
+}
+
+function bukaModalSelesai() {
+  const terjawab = ujian.jawaban.filter(function(x) { return x !== null; }).length;
+  const ragu = ujian.ragu.filter(Boolean).length;
+  document.getElementById('m-jawab').textContent = terjawab;
+  document.getElementById('m-ragu').textContent = ragu;
+  document.getElementById('m-kosong').textContent = ujian.soalList.length - terjawab;
+  document.getElementById('modal-selesai').classList.remove('hidden');
+}
+
+function selesaikanUjian(dipaksa) {
+  ujian.dipaksa = Boolean(dipaksa);
+  hentikanTimer();
+  ujian.aktif = false;
+  document.getElementById('overlay-ac').classList.add('hidden');
+  keluarFullscreen();
+
+  let benar = 0;
+  ujian.soalList.forEach(function(item, i) {
+    if (ujian.jawaban[i] === item[4]) benar++;
+  });
+  const total = ujian.soalList.length;
+  const salah = total - benar;
+  const skor = Math.round((benar / total) * 100);
+  const kktp = parseInt(cfg.kktp, 10) || 75;
+  const tuntas = skor >= kktp;
+  const mapelNama = LABEL_MAPEL[ujian.mapelKode];
+  const jujur = ujian.pelanggaran === 0
+    ? 'Bersih (0 Pelanggaran)'
+    : 'Terdeteksi ' + ujian.pelanggaran + 'x Keluar Layar' + (ujian.dipaksa ? ' (Dikumpulkan Paksa)' : '');
+  const kode = 'SAS6-' + skor + '-' + Math.floor(1000 + Math.random() * 9000);
+
+  laporanTerakhir = {
+    nama: ujian.nama,
+    absen: ujian.absen,
+    kelas: ujian.kelas,
+    mapel: mapelNama,
+    benar: benar,
+    salah: salah,
+    total: total,
+    skor: skor,
+    kktp: kktp,
+    tuntas: tuntas,
+    jujur: jujur,
+    pelanggaran: ujian.pelanggaran,
+    kode: kode
+  };
+
+  daftarNilai.push(laporanTerakhir);
+  try { localStorage.setItem(KEY_NILAI, JSON.stringify(daftarNilai)); } catch (e) {}
+
+  document.getElementById('hal-ujian').classList.add('hidden');
+  document.getElementById('hal-hasil').classList.remove('hidden');
+
+  document.getElementById('res-mapel').textContent = 'Hasil Latihan SAS \u2022 ' + mapelNama;
+  document.getElementById('res-nama').textContent = ujian.nama;
+  document.getElementById('res-meta').textContent = 'Kelas ' + ujian.kelas + ' \u2022 No. Absen ' + ujian.absen;
+  document.getElementById('res-skor').textContent = skor;
+  document.getElementById('res-detail').textContent = 'Benar: ' + benar + ' \u2022 Salah: ' + salah + ' dari ' + total + ' soal \u2022 KKTP: ' + kktp;
+  document.getElementById('res-jujur').textContent = 'Status Kejujuran: ' + jujur;
+  document.getElementById('res-kode').textContent = 'Kode Verifikasi: #' + kode;
+  document.getElementById('res-status').textContent = tuntas ? 'Tuntas KKTP' : 'Belum Tuntas (Remedial)';
+  document.getElementById('res-banner').className = tuntas
+    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white text-center'
+    : 'bg-gradient-to-r from-amber-600 to-orange-600 p-6 text-white text-center';
+
+  filterRev = 'all';
+  tampilPembahasan();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function filterPembahasan(mode) {
+  filterRev = mode;
+  document.getElementById('flt-semua').className = mode === 'all' ? 'px-3 py-1.5 rounded-xl bg-blue-600 text-white' : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700';
+  document.getElementById('flt-salah').className = mode === 'wrong' ? 'px-3 py-1.5 rounded-xl bg-rose-600 text-white' : 'px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800';
+  tampilPembahasan();
+}
+
+function tampilPembahasan() {
+  const huruf = ['A', 'B', 'C', 'D'];
+  const list = ujian.soalList.map(function(item, i) {
+    return { item: item, idx: i, user: ujian.jawaban[i], benar: ujian.jawaban[i] === item[4] };
+  }).filter(function(x) { return filterRev === 'all' || !x.benar; });
+
+  const box = document.getElementById('list-pembahasan');
+  if (list.length === 0) {
+    box.innerHTML = '<p class="text-center py-4 text-emerald-700 font-bold">Luar biasa! Semua jawaban kamu benar.</p>';
+    return;
+  }
+
+  box.innerHTML = list.map(function(x) {
+    const q = x.item;
+    const uTxt = x.user !== null ? huruf[x.user] + '. ' + amanHTML(q[3][x.user]) : 'Tidak dijawab';
+    const kTxt = huruf[q[4]] + '. ' + amanHTML(q[3][q[4]]);
+    return '<div class="p-4 rounded-2xl border-2 ' + (x.benar ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40') + ' text-xs sm:text-sm">' +
+      '<div class="flex justify-between font-extrabold mb-1.5">' +
+        '<span>No. ' + (x.idx + 1) + ' (' + amanHTML(q[0]) + ')</span>' +
+        '<span class="' + (x.benar ? 'text-emerald-700' : 'text-rose-700') + '">' + (x.benar ? 'Benar' : 'Salah') + '</span>' +
+      '</div>' +
+      '<p class="font-semibold text-slate-800 mb-2">' + amanHTML(q[2]) + '</p>' +
+      '<p class="mb-1">Jawaban Kamu: <strong class="' + (x.benar ? 'text-emerald-700' : 'text-rose-700') + '">' + uTxt + '</strong></p>' +
+      '<p class="mb-2">Kunci Jawaban: <strong class="text-emerald-700">' + kTxt + '</strong></p>' +
+      '<div class="bg-blue-50 border border-blue-200 p-2.5 rounded-xl text-blue-950"><strong>Pembahasan:</strong> ' + amanHTML(q[5]) + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function buatTeksWA() {
+  const r = laporanTerakhir;
+  if (!r) return '';
+  return [
+    '*Laporan Hasil Latihan SAS Kelas 6*',
+    'Sekolah: ' + cfg.school,
+    'Nama: *' + r.nama + '* (Kelas ' + r.kelas + ' / Absen ' + r.absen + ')',
+    'Mapel: *' + r.mapel + '*',
+    'Skor Akhir: *' + r.skor + '* (Benar ' + r.benar + '/' + r.total + ')',
+    'Status KKTP (' + r.kktp + '): *' + (r.tuntas ? 'TUNTAS' : 'BELUM TUNTAS') + '*',
+    'Kejujuran: ' + r.jujur,
+    'Kode Verifikasi: #' + r.kode
+  ].join('\n');
+}
+
+function kirimWhatsApp() {
+  const teks = buatTeksWA();
+  if (!teks) return;
+  let hp = String(cfg.wa || '').replace(/\D/g, '');
+  if (hp.indexOf('0') === 0) hp = '62' + hp.slice(1);
+  else if (hp.indexOf('8') === 0) hp = '62' + hp;
+  const url = hp ? 'https://wa.me/' + hp + '?text=' + encodeURIComponent(teks) : 'https://wa.me/?text=' + encodeURIComponent(teks);
+  window.open(url, '_blank', 'noopener');
+}
+
+function salinLaporan() {
+  const teks = buatTeksWA();
+  const ta = document.createElement('textarea');
+  ta.value = teks;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  tampilToast('Laporan berhasil disalin!');
+}
+
+function kembaliBeranda() {
+  hentikanTimer();
+  ujian.aktif = false;
+  document.getElementById('hal-ujian').classList.add('hidden');
+  document.getElementById('hal-hasil').classList.add('hidden');
+  document.getElementById('hal-guru').classList.add('hidden');
+  document.getElementById('hal-login').classList.remove('hidden');
+}
+
+// ==================== ANTI-CONTEK HP ====================
+function siapkanAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && !audioCtx) audioCtx = new AC();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+
+function bunyiAlarm() {
+  try {
+    siapkanAudio();
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime;
+    [0, 0.22, 0.44].forEach(function(d) {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(900, t + d);
+      g.gain.setValueAtTime(0.35, t + d);
+      g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.16);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start(t + d);
+      o.stop(t + d + 0.17);
+    });
+  } catch (e) {}
+}
+
+function mintaFullscreen() {
+  try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(function() {});
+  } catch (e) {}
+}
+
+function keluarFullscreen() {
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function() {});
+  } catch (e) {}
+}
+
+function catatPelanggaran(alasan) {
+  if (!ujian.aktif) return;
+  const now = Date.now();
+  if (now - ujian.terakhirPelanggaran < 2500) return;
+  ujian.terakhirPelanggaran = now;
+  ujian.pelanggaran++;
+
+  const maks = parseInt(cfg.acMax, 10) || 3;
+  document.getElementById('ac-status').textContent = 'Pelanggaran: ' + ujian.pelanggaran + ' / ' + maks;
+  bunyiAlarm();
+
+  if (ujian.pelanggaran >= maks) {
+    tampilToast('Batas pelanggaran tercapai! Ujian dikumpulkan paksa.');
+    selesaikanUjian(true);
+    return;
+  }
+
+  document.getElementById('ac-badge').textContent = 'Peringatan ' + ujian.pelanggaran + ' / ' + maks;
+  document.getElementById('ac-pesan').textContent = alasan;
+  document.getElementById('overlay-ac').classList.remove('hidden');
+}
+
+function lanjutDariPeringatan() {
+  document.getElementById('overlay-ac').classList.add('hidden');
+  mintaFullscreen();
+}
+
+document.addEventListener('visibilitychange', function() {
+  if (ujian.aktif && document.hidden) {
+    catatPelanggaran('Kamu berpindah tab atau membuka aplikasi lain saat ujian berlangsung.');
+  }
+});
+
+window.addEventListener('blur', function() {
+  if (ujian.aktif) {
+    catatPelanggaran('Layar ujian kehilangan fokus (Jendela Melayang / aplikasi lain terbuka).');
+  }
+});
+
+// ==================== MODE GURU ====================
+function bukaModalPin() {
+  document.getElementById('inp-pin').value = '';
+  document.getElementById('err-pin').classList.add('hidden');
+  document.getElementById('modal-pin').classList.remove('hidden');
+}
+
+function cekPinGuru(e) {
+  e.preventDefault();
+  const pin = document.getElementById('inp-pin').value.trim();
+  if (pin === String(cfg.pin || '1234')) {
+    tutupModal('modal-pin');
+    bukaModeGuru();
+  } else {
+    document.getElementById('err-pin').classList.remove('hidden');
+  }
+}
+
+function bukaModeGuru() {
+  hentikanTimer();
+  ujian.aktif = false;
+  document.getElementById('hal-login').classList.add('hidden');
+  document.getElementById('hal-ujian').classList.add('hidden');
+  document.getElementById('hal-hasil').classList.add('hidden');
+  document.getElementById('hal-guru').classList.remove('hidden');
+
+  document.getElementById('btn-mode-guru').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-blue-700 shadow';
+  document.getElementById('btn-mode-siswa').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-blue-100 hover:bg-white/10';
+  tampilTabelNilai();
+}
+
+function bukaModeSiswa() {
+  document.getElementById('btn-mode-siswa').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-blue-700 shadow';
+  document.getElementById('btn-mode-guru').className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-blue-100 hover:bg-white/10';
+  kembaliBeranda();
+}
+
+function simpanPengaturan(e) {
+  if (e) e.preventDefault();
+  cfg.school = document.getElementById('cfg-school').value.trim();
+  cfg.guru = document.getElementById('cfg-guru').value.trim();
+  cfg.wa = document.getElementById('cfg-wa').value.trim();
+  cfg.sem = document.getElementById('cfg-sem').value.trim();
+  cfg.dur = parseInt(document.getElementById('cfg-dur').value, 10) || 60;
+  cfg.kktp = parseInt(document.getElementById('cfg-kktp').value, 10) || 75;
+  try { localStorage.setItem(KEY_CFG, JSON.stringify(cfg)); } catch (err) {}
+  perbaruiTampilanIdentitas();
+  tampilToast('Pengaturan berhasil disimpan!');
+}
+
+function unduhFileHTML() {
+  simpanPengaturan();
+  let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  html = html.replace(/const CFG_DEFAULT = \{[\s\S]*?\};/, 'const CFG_DEFAULT = ' + JSON.stringify(cfg, null, 2) + ';');
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+  tampilToast('File index.html berhasil diunduh!');
+}
+
+function tampilTabelNilai() {
+  const tbody = document.getElementById('tabel-nilai');
+  if (!daftarNilai.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="py-5 text-center text-slate-400">Belum ada data nilai siswa di perangkat ini.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = daftarNilai.map(function(r, i) {
+    return '<tr>' +
+      '<td class="py-2 px-2">' + (i + 1) + '</td>' +
+      '<td class="py-2 px-2 font-bold">' + amanHTML(r.nama) + '</td>' +
+      '<td class="py-2 px-2">' + amanHTML(r.kelas) + ' / ' + amanHTML(r.absen) + '</td>' +
+      '<td class="py-2 px-2">' + amanHTML(r.mapel) + '</td>' +
+      '<td class="py-2 px-2 font-extrabold text-blue-700">' + r.skor + '</td>' +
+      '<td class="py-2 px-2">' + (r.tuntas ? 'Tuntas' : 'Remedial') + '</td>' +
+      '<td class="py-2 px-2">' + amanHTML(r.jujur) + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+function eksporCSV() {
+  if (!daftarNilai.length) { tampilToast('Belum ada data nilai.'); return; }
+  const baris = ['No,Nama,Kelas,Absen,Mapel,Benar,Salah,Skor,Status,Kejujuran'];
+  daftarNilai.forEach(function(r, i) {
+    baris.push((i + 1) + ',"' + r.nama + '","' + r.kelas + '","' + r.absen + '","' + r.mapel + '",' + r.benar + ',' + r.salah + ',' + r.skor + ',"' + (r.tuntas ? 'Tuntas' : 'Remedial') + '","' + r.jujur + '"');
+  });
+  const blob = new Blob(['\uFEFF' + baris.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Rekap_Nilai_SAS_Kelas6.csv';
+  a.click();
+}
+
+function hapusNilai() {
+  daftarNilai = [];
+  try { localStorage.setItem(KEY_NILAI, '[]'); } catch (e) {}
+  tampilTabelNilai();
+  tampilToast('Riwayat nilai dihapus.');
+}
+
+function tutupModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+let toastTimer = null;
+function tampilToast(pesan) {
+  const el = document.getElementById('toast');
+  el.textContent = pesan;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { el.classList.add('hidden'); }, 3000);
+}
+
+function amanHTML(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+muatData();
+</script>
+</body>
+</html>
